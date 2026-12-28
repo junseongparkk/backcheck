@@ -1,0 +1,14 @@
+{
+  "exampleId": "eu-ai-act-literacy",
+  "capturedAt": "2026-07-27T00:00:00Z",
+  "sealedAt": "2026-07-27T00:05:00Z",
+  "sourceDomain": "ai-act-service-desk.ec.europa.eu",
+  "provenanceType": "curated_official",
+  "documentDate": "2026-07-27",
+  "effectiveDate": null,
+  "revisionIdentifier": "Regulation (EU) 2024/1689, Article 4 (consolidated as at 27 July 2026; amended by Regulation (EU) 2026/1744)",
+  "buttonLabel": "Simulate the Digital Omnibus update",
+  "description": "Simulate the July 2026 Digital Omnibus on AI replacing Article 4 of the AI Act. The old receipt keeps its seal, shows a red change banner with a sentence diff, and a new receipt is chained to it.",
+  "note": "Actual source change: Regulation (EU) 2026/1744 (Digital Omnibus on AI) replaced Article 4 of Regulation (EU) 2024/1689. This text is the consolidated Article 4 as at 27 July 2026 from the AI Act Service Desk; the original wording that required a sufficient level of AI literacy is deleted, and the new paragraph 1 adds that the obligation does not require providers or deployers to guarantee any specific level of AI literacy of any individual.",
+  "text": "Article 4: AI literacy\nRegulation (EU) 2024/1689 (Artificial Intelligence Act), as consolidated on 27 July 2026.\n\n1. Providers and deployers of AI systems shall take measures to support the development of AI literacy of their staff and other persons dealing with the operation and use of AI systems on their behalf, taking into account their technical knowledge, experience, education and training and the context the AI systems are to be used in, and considering the persons or groups of persons on whom the AI systems are to be used. This obligation does not require providers or deployers to guarantee any specific level of AI literacy of any individual.\n\n2. The Commission and the Member States shall support and facilitate the efforts of providers and deployers of AI systems, in particular SMEs, in fulfilling their obligation under paragraph 1 of this Article. For that purpose, the Commission shall publish practical examples of how to comply with that obligation on the single information platform referred to in Article 62(3), point (b).\n\n3. The Board shall adopt recommendations, taking into account European competence frameworks, to support the Commission and Member States in the promotion of AI literacy required under paragraph 1, including by setting out common objectives."
+}

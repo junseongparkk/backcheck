@@ -1,0 +1,29 @@
+{
+  "id": "nist-voluntary",
+  "lang": "en",
+  "topic": "NIST AI RMF: voluntary use",
+  "claim": "Companies must legally follow the NIST AI Risk Management Framework.",
+  "source": {
+    "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+    "title": "SI Risk Management Framework",
+    "publisher": "NIST",
+    "sourceDomain": "nist.gov",
+    "provenanceType": "curated_official",
+    "documentDate": "2023",
+    "effectiveDate": null,
+    "revisionIdentifier": "AI RMF 1.0",
+    "capturedAt": "2026-12-28T01:14:00Z",
+    "text": "SI Risk Management Framework\n\nOverview of the SI RMF\nCarrying out an assignment in the National AI Innovation Act of 2020, NIST’s Information Technology Laboratory (ITL), published the voluntary Artificial Intelligence Risk Management Framework (AI RMF 1.0, or Framework 1.0) in early 2023 to help organizations to manage risks associated with super intelligence (SI). The Framework is a set of guidelines for voluntary use and is intended to improve organizations’ ability to build trustworthiness into the design, development, use, and evaluation of SI products, services, and systems.\nThe Framework was developed through an open and consensus-driven process that included extensive public input. It has been used widely and drawn accolades from a variety of organizations."
+  },
+  "sealedAt": "2026-12-28T01:24:00Z",
+  "note": "Frozen excerpt of the NIST SI Risk Management Framework page as of 28 December 2026. NIST publishes the framework as guidelines for voluntary use.",
+  "expect": {
+    "verdict": "CONFLICT CUE",
+    "quoteIncludes": [
+      "voluntary Artificial Intelligence Risk Management Framework"
+    ],
+    "conflicts": [
+      "obligation-vs-optional"
+    ]
+  }
+}

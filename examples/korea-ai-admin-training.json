@@ -1,0 +1,30 @@
+{
+  "id": "korea-ai-admin-training",
+  "lang": "ko",
+  "topic": "Korea AI administration act: staff training duty",
+  "claim": "공공기관의 장은 소속 공무원과 임직원에게 인공지능 교육을 실시할 수 있다고 하던데요.",
+  "source": {
+    "url": "https://www.law.go.kr/LSW/lsInfoP.do?lsId=013792",
+    "title": "인공지능 및 데이터 기반 행정 활성화에 관한 법률",
+    "publisher": "법제처 국가법령정보센터",
+    "sourceDomain": "law.go.kr",
+    "provenanceType": "curated_official",
+    "documentDate": "2026-02-27",
+    "effectiveDate": "2026-08-28",
+    "revisionIdentifier": "Act No. 21392 (amended 27 February 2026; in force 28 August 2026)",
+    "capturedAt": "2026-12-28T01:10:00Z",
+    "text": "인공지능 및 데이터 기반 행정 활성화에 관한 법률\n[시행 2026. 8. 28.] [법률 제21392호, 2026. 2. 27., 일부개정]\n\n제28조(인공지능 활용 역량 강화) ① 공공기관의 장은 소속 공무원 및 임직원을 대상으로 인공지능에 대한 이해 증진과 전문적 지식 함양 등에 필요한 교육을 실시하여야 한다.\n② 공공기관의 장은 제1항에 따른 인공지능 교육에 관한 업무를 대통령령으로 정하는 바에 따라 관계 전문기관ㆍ법인 또는 단체에 위탁할 수 있다.\n③ 제1항에 따른 인공지능 교육의 실시 및 제2항에 따른 인공지능 교육업무의 위탁에 대하여 필요한 사항은 대통령령으로 정한다."
+  },
+  "sealedAt": "2026-12-28T01:30:00Z",
+  "note": "Frozen excerpt of Article 28 of the Act on the Promotion of AI and Data-Based Administration (Act No. 21392, in force 28 August 2026), from the Korean National Law Information Center.",
+  "expect": {
+    "verdict": "CONFLICT CUE",
+    "quoteIncludes": [
+      "공공기관의 장은 소속 공무원 및 임직원을 대상으로",
+      "교육을 실시하여야 한다"
+    ],
+    "conflicts": [
+      "optional-vs-obligation"
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "uk-aisi-best-practices",
+  "lang": "en",
+  "topic": "UK AI Security Institute best practices",
+  "claim": "AISI's new AI guardrails are binding rules and create new legal obligations.",
+  "source": {
+    "url": "https://www.gov.uk/government/news/uk-drives-global-conversation-on-ai-safety-as-aisi-sets-out-best-practice",
+    "title": "UK drives global conversation on AI safety as AISI sets out best practice",
+    "publisher": "GOV.UK · Cabinet Office and AI Security Institute",
+    "sourceDomain": "gov.uk",
+    "provenanceType": "curated_official",
+    "documentDate": "2026-12-10",
+    "effectiveDate": null,
+    "revisionIdentifier": null,
+    "capturedAt": "2026-12-28T01:20:00Z",
+    "text": "UK drives global conversation on AI safety as AISI sets out best practice\nPublished 10 December 2026. From: Cabinet Office, AI Security Institute and The Rt Hon Kanishka Narayan MP.\n\nAI Security Institute (AISI) publishes first drafts on AI safety best practice, kicking off a renewed global conversation on how humans can stay firmly in control of AI.\n\nToday (Thursday 10 December), the AI Security Institute has published the first versions of three voluntary technical best practices for frontier AI development - firing the starting pistol on a renewed global conversation on how we ensure humans remain firmly in control of AI.\n\nThe three documents represent experts’ initial thinking on the practical things AI developers could do, following engagement with leading AI companies and industry. They’re underpinned by three principles, knowing when AI goes wrong and being able to step in, transparency around the speed of AI’s development, as well as checking and documenting risks.\n\nThese are not binding rules and create no new legal obligations."
+  },
+  "sealedAt": "2026-12-28T01:32:00Z",
+  "note": "Frozen excerpt of the GOV.UK news story published 10 December 2026. The article states that the technical best practices are not binding rules and create no new legal obligations.",
+  "expect": {
+    "verdict": "CONFLICT CUE",
+    "quoteIncludes": [
+      "not binding rules and create no new legal obligations"
+    ],
+    "conflicts": [
+      "source-negates"
+    ]
+  }
+}
