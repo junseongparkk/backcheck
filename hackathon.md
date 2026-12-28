@@ -3,27 +3,32 @@
 - **Project:** Backcheck
 - **Event:** Build Break
 - **What it does:** Checks a spoken or pasted claim against the text of a curated source page, marks the quoted line with character offsets, gives a rule-based textual verdict (quoted, conflict cue, no matching line, no source), and seals the result with structured source provenance (provenance type, source domain, document date, effective date, revision, official status) into a SHA-256 hash-chained receipt that verifies offline in the browser. It shows textual support and conflict cues, not legal meaning, and the hash confirms integrity, not who published the page. A standalone receipt JSON runs five checks; the snapshot hash and quote offsets need the snapshot text.
-- **Live app:** not deployed
-- **Repo:** none
+- **Live app:** https://glad-grasshopper-814.convex.site
+- **Repo:** https://github.com/junseongparkk/backcheck
 - **Frontend:** Convex static hosting
-- **Convex deployment:** not deployed
+- **Convex deployment:** https://glad-grasshopper-814.convex.cloud
 - **Components:** @convex-dev/static-hosting
 - **Partner stack:** convex, firecrawl, assemblyai, sentry
 - **Convex features:** queries, mutations, actions, HTTP actions, crons, file storage, search index, realtime queries
 - **Auth:** none
 - **AI models:** none
 - **Started:** 2026-12-28T01:15:20Z
-- **Last updated:** 2026-12-28T13:10:00Z
+- **Last updated:** 2026-12-28T18:00:00Z
 
 ## Partner evidence
 
-- **Convex:** schema with indexes and a search index, queries, mutations, internal mutations, the pipeline action, daily source-watch cron, audio cleanup cron, HTTP routes and file storage (`convex/schema.ts`, `convex/runs.ts`, `convex/pipeline.ts`, `convex/receipts.ts`, `convex/sources.ts`, `convex/sourceWatch.ts`, `convex/crons.ts`, `convex/http.ts`, `convex/convex.config.ts`, `src/demo/backend.js`)
-- **Firecrawl:** scrapes URLs outside the curated library to markdown snapshots in the pipeline (not verified as official sources) and re-checks watched sources daily (`src/adapters/firecrawl.js`, `convex/pipeline.ts`, `convex/sourceWatch.ts`, `tests/adapters.test.mjs`)
+- **Convex:** schema with indexes and a search index, queries, mutations, internal mutations, the pipeline action, daily source-watch cron, audio cleanup cron, HTTP routes and file storage; the production deployment `glad-grasshopper-814` serves the live app and holds the seeded examples (`convex/schema.ts`, `convex/runs.ts`, `convex/pipeline.ts`, `convex/receipts.ts`, `convex/sources.ts`, `convex/sourceWatch.ts`, `convex/crons.ts`, `convex/http.ts`, `convex/convex.config.ts`, `src/demo/backend.js`)
+- **Firecrawl:** scrapes URLs outside the curated library to markdown snapshots in the pipeline (not verified as official sources) and re-checks watched sources daily; a live non-curated URL returned a new markdown snapshot on the production deployment (`src/adapters/firecrawl.js`, `convex/pipeline.ts`, `convex/sourceWatch.ts`, `tests/adapters.test.mjs`)
 - **AssemblyAI:** adapter uploads recorded audio, polls a transcript job, and returns text, language and duration for the Heard step; the pipeline path stays disabled in this deployment (`BACKCHECK_ENABLE_MIC` unset, so no audio is recorded, uploaded, or sent) (`src/adapters/assemblyai.js`, `convex/pipeline.ts`, `tests/adapters.test.mjs`)
-- **Sentry:** sends one error envelope per pipeline failure with step tags and no claim text (`src/adapters/sentry.js`, `convex/pipeline.ts`, `tests/adapters.test.mjs`)
+- **Sentry:** sends one error envelope per pipeline failure with step tags and no claim text; a live pipeline failure on the production deployment arrived as issue `BACKCHECK-1` with tags `app=backcheck`, `step=found`, `route=/run` (`src/adapters/sentry.js`, `convex/pipeline.ts`, `tests/adapters.test.mjs`)
 
 ## Log
 
+### 2026-12-29 - commit fbf7a35
+Created the public repository `junseongparkk/backcheck` and deployed the project to Convex: project `backcheck` (team `junseong-park`), development deployment `brave-cow-978`, production deployment `glad-grasshopper-814` (US East, free plan), static site at https://glad-grasshopper-814.convex.site from `@convex-dev/static-hosting`. Seeded the 8 curated examples. Added the microphone-disabled safe mode: `BACKCHECK_ENABLE_MIC` is unset, the browser has no recorder, and `runs.generateUploadUrl`, `runs.attachAudio`, and the pipeline Heard step throw `Microphone recording is disabled in this deployment.` so no audio is recorded, uploaded, or sent to AssemblyAI. Set `FIRECRAWL_API_KEY` and `SENTRY_DSN` in the production environment; added the CI workflow (run 52347655005, success). `npm test` 205 of 205 pass, `npm run check` all eight examples ok.
+
+### 2026-12-29 - live smoke
+Live smoke test at https://glad-grasshopper-814.convex.site and the fixes it found. A curated example card produced `QUOTED` receipt `r_b5542111ac8c8ec7`; a custom claim against the Article 5 page ran through the Convex pipeline to a `CONFLICT CUE` receipt. `/api/receipt/<id>` without a token returned 404 `{"error":"Receipt not found"}` and `getWithSnapshot` returned null for an empty or wrong token; a consented share link read the receipt and its 5,546-character snapshot, opened in a fresh browser context, stopped working on rotation and revocation (old token 404, rotated token 200), and owner deletion removed the receipt, its run row, and an unreferenced snapshot (the snapshot stayed while another receipt referenced it). `retention:cleanup` ran with zero deletions on fresh data. A Firecrawl run on a non-curated GOV.UK URL stored a new markdown snapshot, and a failing URL produced Sentry issue `BACKCHECK-1` with a redacted 160-character message and no claim text. Defects fixed: the Content-Security-Policy now allows `wss://*.convex.cloud` for the Convex client sync socket, and `receipts.getForOwner` with `fetchReceiptForOwner` loads the owner's own receipt after a backend seal and on reload. The served `app.js` has no recorder and the Convex log shows `Microphone recording is disabled in this deployment.` (`index.html`, `convex/receipts.ts`, `src/demo/app.js`, `src/demo/backend.js`, `tests/backend.test.mjs`, `README.md`, `docs/privacy.md`, `docs/verification.md`).
 ### 2026-12-28 - working tree
 Built the deterministic claim matcher and the receipt core. Text normalization, clause-scoped cue extraction for quantifiers, obligation, negation, scope limits, exceptions and numbers, sentence offsets, canonical SHA-256 sealing with offline verification, and chain rules for reissued receipts (`src/lib/matcher.js`, `src/lib/cues.js`, `src/lib/text.js`, `src/lib/receipt.js`, `src/lib/sha256.js`, `tests/`).
 

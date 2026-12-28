@@ -80,6 +80,37 @@ export const getWithSnapshot = query({
   }
 });
 
+// Owner read used by the browser that created the receipt. The owner key is
+// kept in that browser's localStorage; the server stores only its SHA-256 hash
+// and returns null for an unknown receipt and a wrong key alike.
+export const getForOwner = query({
+  args: { receiptId: v.string(), ownerKey: v.string() },
+  handler: async (ctx, args) => {
+    const doc = await ctx.db
+      .query("receipts")
+      .withIndex("by_receiptId", (q) => q.eq("receiptId", args.receiptId))
+      .unique();
+    if (!doc || !authorizeOwner(doc, args.ownerKey)) return null;
+    let receipt: unknown = null;
+    try {
+      receipt = JSON.parse(doc.payload);
+    } catch (err) {
+      receipt = null;
+    }
+    let snapshotText: string | null = null;
+    if (doc.snapshotId) {
+      const snapshot = await ctx.db.get(doc.snapshotId);
+      snapshotText = snapshot ? snapshot.text : null;
+    }
+    return {
+      receipt,
+      snapshotText,
+      supersededBy: doc.supersededBy ?? null,
+      supersedes: doc.supersedes ?? null
+    };
+  }
+});
+
 // HTTP route helper for /api/receipt/<receiptId>. Uses the same access check as
 // getWithSnapshot: a receipt id alone returns nothing.
 export const getForHttp = internalQuery({

@@ -102,6 +102,7 @@ test('receipts.ts gates reads behind share tokens and offers owner-authenticated
     assert.ok(pattern.test(receipts), internal + ' is an internal query');
   }
   assert.ok(receipts.includes('export const getWithSnapshot = query'));
+  assert.ok(receipts.includes('export const getForOwner = query'));
   assert.ok(receipts.includes('export const listSharedRecent = query'));
   assert.ok(receipts.includes('if (!doc || !canReadSharedReceipt(doc, args.shareToken)) return null;'));
   assert.ok(receipts.includes('if (!doc || !authorizeOwner(doc, args.ownerKey)) return null;'));
@@ -157,7 +158,7 @@ test('package.json carries the Convex dependencies and deploy scripts', () => {
 
 test('the client bridge calls the Convex functions and stays dormant without a URL', () => {
   const backend = read('src/demo/backend.js');
-  for (const call of ['runs:create', 'runs:get', 'pipeline:run', 'receipts:getWithSnapshot', 'sources:watch', 'sources:watchStatus', 'runs:generateUploadUrl', 'runs:attachAudio', 'receipts:createShare', 'receipts:rotateShare', 'receipts:revokeShare', 'receipts:shareStatus', 'receipts:deleteByOwner']) {
+  for (const call of ['runs:create', 'runs:get', 'pipeline:run', 'receipts:getWithSnapshot', 'receipts:getForOwner', 'sources:watch', 'sources:watchStatus', 'runs:generateUploadUrl', 'runs:attachAudio', 'receipts:createShare', 'receipts:rotateShare', 'receipts:revokeShare', 'receipts:shareStatus', 'receipts:deleteByOwner']) {
     assert.ok(backend.includes(call), 'backend.js calls ' + call);
   }
   assert.ok(backend.includes('ownerKeyHash'));
@@ -172,6 +173,7 @@ test('the client bridge calls the Convex functions and stays dormant without a U
   assert.ok(html.includes("default-src 'self'"));
   assert.ok(html.includes("script-src 'self'"));
   assert.ok(html.includes("object-src 'none'"));
+  assert.ok(html.includes('connect-src ' + "'self' https://*.convex.cloud wss://*.convex.cloud https://*.convex.site"));
   const build = read('scripts/build.mjs');
   assert.ok(build.includes('VITE_CONVEX_URL'));
   assert.ok(build.includes('backcheck-convex-url'));
@@ -190,6 +192,7 @@ test('the browser app wires the owner key, share consent notice, and privacy con
   assert.ok(app.includes('revokeShareLink'));
   assert.ok(app.includes('deleteReceiptByOwner'));
   assert.ok(app.includes('shareStatusForOwner'));
+  assert.ok(app.includes('fetchReceiptForOwner'));
   assert.ok(app.includes('#t='));
   assert.ok(app.includes('private by default'));
   assert.ok(app.includes('Share link revoked. The old link now returns not found.'));

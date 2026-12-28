@@ -1,6 +1,16 @@
 # Verification record and claim-to-evidence map
 
-This file records what was run locally for this tree and where each claim in the README or the demo script finds its evidence. It is a local record: no remote CI run and no commit exist yet because the repository has no git history. When the repository is created, the commit SHA and the first CI run link replace that sentence.
+This file records what was run locally for this tree and where each claim in the README or the demo script finds its evidence. The repository is public at https://github.com/junseongparkk/backcheck, the first CI run is https://github.com/junseongparkk/backcheck/actions/runs/52347655005 (success), and the live deployment is https://glad-grasshopper-814.convex.site. The local run of 2026-12-28 is kept below together with the live deployment verification of 2026-12-29.
+
+## Live deployment verification (2026-12-29, 02:37 to 02:52 KST)
+
+- Deployment: Convex production deployment `glad-grasshopper-814` (US East, free plan), static site at https://glad-grasshopper-814.convex.site, examples seeded (8 rows). Environment variables on production: `FIRECRAWL_API_KEY`, `SENTRY_DSN`. `BACKCHECK_ENABLE_MIC` and `ASSEMBLYAI_API_KEY` are not set.
+- HTTP: `/` 200, `/api/health` 200 `{"ok":true,"app":"backcheck"}`, `/verify` 200 and `/r/<id>` 200 through the SPA fallback, and the page meta carries `https://glad-grasshopper-814.convex.cloud`.
+- Receipts: the curated example card produced `QUOTED` receipt `r_b5542111ac8c8ec7`; a custom claim against the Article 5 page ran through the live pipeline (`runs:create`, `runs:get`, `pipeline:run`) and produced a `CONFLICT CUE` receipt. The first pass found two defects, both fixed: the Content-Security-Policy blocked the Convex client sync socket (`wss://glad-grasshopper-814.convex.cloud`), now allowed in `connect-src`; and the owner browser had no way to load its own backend-sealed receipt, now `receipts.getForOwner` with `fetchReceiptForOwner` in the browser.
+- Privacy smoke: `/api/receipt/r_0b1c7d93fae5208f` without a token returned 404 `{"error":"Receipt not found"}`, and `receipts.getWithSnapshot` with an empty or wrong token returned null; the share link created after the consent checkbox returned the receipt and the 5,546-character snapshot (HTTP 200) and opened in a fresh Playwright browser context with no owner controls while the plain URL showed not found; rotation made the old token 404 and the new token 200; revocation made the token 404; owner delete removed the receipt and its run row, kept the shared snapshot while another receipt referenced it, and the last delete removed the snapshot too (confirmed with `convex data`); `retention:cleanup` ran on production and returned zero deletions on fresh data.
+- Safe mode: the served `/src/demo/app.js` contains no `getUserMedia` or `MediaRecorder`; `runs:generateUploadUrl` was rejected and the Convex log shows `Microphone recording is disabled in this deployment.`
+- Partners: a pipeline run on the non-curated URL `https://www.gov.uk/government/organisations/ai-security-institute` stored a new Firecrawl markdown snapshot; a failing URL produced Sentry issue `BACKCHECK-1` (event id 3a0e3fbb) with tags `app=backcheck`, `environment=production`, `step=found`, `route=/run`, a redacted 160-character message, and no claim text.
+- After the smoke test, the test receipts were deleted by their owner keys and the remaining test rows are the failed run row and one unshared receipt created through the HTTP API with a non-app key format (not readable without a token, removed by the 30-day retention cleanup).
 
 ## Environment
 
@@ -14,14 +24,14 @@ This file records what was run locally for this tree and where each claim in the
 ### `npm test`
 
 ```
-# tests 204
+# tests 205
 # suites 0
-# pass 204
+# pass 205
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 451.280473
+# duration_ms 683.813269
 ```
 
 ### `npm run check`
@@ -111,8 +121,8 @@ Screenshots from the latest run are outside the repository in the workspace (`wo
 
 ## Known limits of this record
 
-- The repository has no git history, so no commit SHA, tag, or remote CI run exists yet. This record makes no claim of CI verification or production verification.
-- Convex functions were not compiled or run (`convex/_generated` is created by `npx convex dev --once` at deployment time); they are covered by static checks in `tests/backend.test.mjs` and the pure modules they call (`src/lib/privacy.js`) are covered by unit tests in `tests/privacy.test.mjs`.
-- AssemblyAI, Firecrawl, and Sentry calls were exercised only with mocked fetch; no live partner account was contacted.
-- The privacy gate controls (private-by-default receipts, hashed revocable share tokens, share consent, owner key and owner deletion, retention cleanup for runs, unshared receipts and snapshots, source and watch rows, orphan and shared snapshots, scrubbed audit events) are implemented in code and tested offline; the live smoke test on a real deployment and the partner retention confirmation (AssemblyAI, Firecrawl, Convex, Sentry) are still open, as `docs/privacy.md` records.
-- Sentry minimisation tests cover a mid-message URL with a query string, the 160-character cap, dropped string extras, numeric or boolean extras only, a percent-encoded URL, a claim and quote passed in a local redact list, nested object and array extras, and a long custom error name; a live Sentry project is not covered yet.
+- Repository history: initial commit `fbf7a356eb9aacdcfc83d748d407b2e1fed5249d`, CI workflow commit `ef8f6ff`, and the live smoke fix commits on `main`; the first CI run https://github.com/junseongparkk/backcheck/actions/runs/52347655005 succeeded on 2026-12-28T17:28:09Z. The local run of 2026-12-28 (204 tests) preceded the owner read and CSP fixes; the 2026-12-29 run has 205 tests.
+- Convex functions were compiled and deployed to the production deployment `glad-grasshopper-814` (development deployment `brave-cow-978`); they are covered by the static checks in `tests/backend.test.mjs`, the pure modules in `tests/privacy.test.mjs`, and the live smoke test of 2026-12-29.
+- Firecrawl and Sentry were exercised live on 2026-12-29 (a GOV.UK scrape and Sentry issue `BACKCHECK-1`). AssemblyAI is not called in this deployment because the microphone path is disabled; its adapter is covered with mocked fetch only.
+- The privacy gate controls (private-by-default receipts, hashed revocable share tokens, share consent, owner key read and owner deletion, retention cleanup for runs, unshared receipts and snapshots, source and watch rows, orphan and shared snapshots, scrubbed audit events) were exercised on the live deployment on 2026-12-29; all 13 gate rows are met for this deployment, as `docs/privacy.md` records.
+- Sentry minimisation tests cover a mid-message URL with a query string, the 160-character cap, dropped string extras, numeric or boolean extras only, a percent-encoded URL, a claim and quote passed in a local redact list, nested object and array extras, and a long custom error name; a live Sentry event (`BACKCHECK-1`) was inspected on 2026-12-29 and carried tags, a redacted 160-character message, and no claim text (Sentry attached the sender IP address; IP storage was not disabled).

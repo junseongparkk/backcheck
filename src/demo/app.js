@@ -7,7 +7,7 @@ import { CONFLICT_TEXT } from '../lib/cues.js';
 import { generateOwnerKey, hashOwnerKey, OWNER_KEY_LOSS_NOTICE, SHARE_CONSENT_NOTICE } from '../lib/privacy.js';
 import {
   backendConfigured, backendLabel, createBackendRun, subscribeRun, startPipeline,
-  fetchReceiptWithSnapshot, watchSource, watchStatus, createShareLink, rotateShareLink,
+  fetchReceiptWithSnapshot, fetchReceiptForOwner, watchSource, watchStatus, createShareLink, rotateShareLink,
   revokeShareLink, shareStatusForOwner, deleteReceiptByOwner
 } from './backend.js';
 
@@ -1247,15 +1247,20 @@ function renderMissing(id) {
 
 async function renderReceiptRoute(id) {
   const shareToken = shareTokenFromHash();
-  if (!getEntry(id) && backendConfigured() && shareToken) {
-    const remote = await fetchReceiptWithSnapshot(id, shareToken);
+  if (!getEntry(id) && backendConfigured()) {
+    let remote = null;
+    if (shareToken) remote = await fetchReceiptWithSnapshot(id, shareToken);
+    if (!remote || !remote.receipt) {
+      const ownerKey = getOwnerKey(id);
+      if (ownerKey) remote = await fetchReceiptForOwner(id, ownerKey);
+    }
     if (remote && remote.receipt) {
       remoteEntries.set(id, {
         receipt: remote.receipt,
         snapshotText: remote.snapshotText || '',
         supersededBy: remote.supersededBy || null,
         exampleId: null,
-        sharedLink: true,
+        sharedLink: Boolean(shareToken),
         shareToken
       });
     }

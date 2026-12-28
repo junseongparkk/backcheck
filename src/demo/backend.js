@@ -95,6 +95,18 @@ export async function fetchReceiptWithSnapshot(receiptId, shareToken) {
   }
 }
 
+// Owner read: the browser that created the receipt holds the owner key, so it
+// can load its own receipt again after a reload without a share token.
+export async function fetchReceiptForOwner(receiptId, ownerKey) {
+  const c = await getClient();
+  if (!c || !ownerKey) return null;
+  try {
+    return await c.query('receipts:getForOwner', { receiptId, ownerKey });
+  } catch (err) {
+    return null;
+  }
+}
+
 export async function createShareLink({ receiptId, ownerKey, consent }) {
   const c = await getClient();
   if (!c) return null;

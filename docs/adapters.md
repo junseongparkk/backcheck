@@ -7,7 +7,7 @@ The local demo runs every step in the browser and never records or transcribes a
 | Firecrawl | `src/adapters/firecrawl.js` | `FIRECRAWL_API_KEY` | adapter implemented, mocked-fetch tests, called from `convex/pipeline.ts` and `convex/sourceWatch.ts` |
 | AssemblyAI | `src/adapters/assemblyai.js` | `ASSEMBLYAI_API_KEY` | adapter implemented, mocked-fetch tests, called from `convex/pipeline.ts` only when the microphone path is enabled (`BACKCHECK_ENABLE_MIC=1`); disabled in this deployment |
 | Sentry | `src/adapters/sentry.js` | `SENTRY_DSN` | adapter implemented, mocked-fetch tests, called from `convex/pipeline.ts` |
-| Convex | `convex/` (schema, runs, pipeline, receipts, sources, sourceWatch, examples, crons, http, convex.config) | `CONVEX_DEPLOYMENT`, `VITE_CONVEX_URL` | functions checked in, not deployed yet |
+| Convex | `convex/` (schema, runs, pipeline, receipts, sources, sourceWatch, examples, crons, http, convex.config) | `CONVEX_DEPLOYMENT`, `VITE_CONVEX_URL` | deployed as `glad-grasshopper-814`, verified live 2026-12-29 |
 
 Every adapter accepts an injected `fetchImpl` so tests run without network access.
 

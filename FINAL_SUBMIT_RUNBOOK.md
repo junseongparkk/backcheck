@@ -1,17 +1,26 @@
 # Backcheck: deploy and submission runbook (Build Break)
 
-This runbook lists the steps that still need the user's explicit approval and the outside accounts. Nothing in this file has been executed yet: live app, repository, Convex deployment, and submission are all pending. Work through the phases in order and stop at each gate.
+This runbook lists the deployment and submission steps and the gates for each. Phases 0 to 5 were executed on 2026-12-29 with the user's explicit approval; the remaining step is Phase 6, filling the Build Break submission form.
+
+## Execution status (2026-12-29)
+
+- **Repository:** public at https://github.com/junseongparkk/backcheck, default branch `main`; initial commit `fbf7a35` (code, tests, docs, microphone-disabled safe mode), CI workflow commit `ef8f6ff` added through the GitHub web editor; CI run https://github.com/junseongparkk/backcheck/actions/runs/52347655005 succeeded.
+- **Convex:** project `backcheck` in team `junseong-park`; development deployment `brave-cow-978`; production deployment `glad-grasshopper-814` (US East, free plan) with `FIRECRAWL_API_KEY` and `SENTRY_DSN` set and `BACKCHECK_ENABLE_MIC` / `ASSEMBLYAI_API_KEY` unset. Examples seeded (8 rows).
+- **Static site:** https://glad-grasshopper-814.convex.site, deployed with `@convex-dev/static-hosting` and `CONVEX_DEPLOYMENT=prod:glad-grasshopper-814`.
+- **Live smoke test:** passed on 2026-12-29 (details in `docs/verification.md` and the gate table in `docs/privacy.md`); the two defects it found (Content-Security-Policy missing `wss://*.convex.cloud`, and the missing owner read `receipts.getForOwner`) were fixed and redeployed.
+- **Accounts created during execution:** Convex account via GitHub OAuth `@junseongparkk`; Firecrawl free account via the user's Google account, API key saved in the vault as `FIRECRAWL_API_KEY`; Sentry project `backcheck` under the existing `junseong-park` organization. No payment card was entered and no paid plan was started.
+- **Remaining:** Phase 6 submission on https://buildbreak.sh (Week 3 form closes Sunday 2027-01-03 23:59 PT, 2027-01-04 16:59 KST).
 
 ## Preparation status (2026-12-28)
 
 - **External review:** the documentation and privacy review scored 9.0/10, and its recommendations are reflected in `README.md` and `docs/privacy.md` (top status line, `curated_official` definition, `QUOTED` notice, owner key loss notice, share token rules, source/watch/orphan snapshot retention, partner retention gate, verification package snapshot notice, Sentry test scope, policy revision 1.2).
-- **Local checks:** `npm test` passes 204 of 204 tests, `npm run check` passes all eight examples and the source-change scenario, and the hygiene scan finds no long dash, disallowed place name, or authoring marker. The local browser smoke check passes at 1280 px and 390 px.
-- **Still open:** the privacy controls are implemented and unit-tested offline (private-by-default receipts behind a hashed share token, share consent, owner key and owner deletion, retention cleanup, Sentry minimisation, scrubbed audit events), but the live smoke test on a real deployment and partner retention confirmation are still open, so the privacy gate is not yet passed. There is no git history, commit SHA, or remote CI run, and no account, push, deployment, or submission action has been taken. Every phase below still waits for the user's explicit approval.
+- **Local checks:** `npm test` passes 205 of 205 tests, `npm run check` passes all eight examples and the source-change scenario, and the hygiene scan finds no long dash, disallowed place name, or authoring marker. The local browser smoke check passes at 1280 px and 390 px.
+- **Updated 2026-12-29:** the privacy gate's 13 rows are met for the live deployment (microphone path disabled, live smoke test passed, provider account settings recorded in `docs/privacy.md`).
 
 ## Gates (do not skip)
 
-1. **Quality gate**: `npm test` passes (204 tests, 0 failures), `npm run check` passes (8 examples), and the hygiene test passes.
-2. **Privacy gate**: the pre-launch gate in `docs/privacy.md` is met, or any public deployment is restricted to curated examples only (no custom claims stored). The controls are implemented in this repository and tested offline, but the live smoke test on a real deployment and partner retention terms are still pending, so this gate is not passed today. Do not make the deployment URL public or submit it until the gate items pass the live smoke test.
+1. **Quality gate**: `npm test` passes (205 tests, 0 failures), `npm run check` passes (8 examples), and the hygiene test passes.
+2. **Privacy gate**: the pre-launch gate in `docs/privacy.md` is met, or any public deployment is restricted to curated examples only (no custom claims stored). Met on 2026-12-29: all 13 rows of the gate table record the implemented control, the provider account setting, and the live smoke check.
 3. **External review**: the user's outside review (90 or higher) and last feedback are recorded in the conversation before any account, push, deploy, or submission action.
 4. **Explicit approval**: the user says to go ahead with accounts, repository creation, deployment, and submission. Until then, this runbook is a plan only.
 5. **Time window (KST)**: Week 3 opens 2026-12-29 02:00 and closes 2027-01-04 16:59. Week 4 opens 2027-01-05 02:00 and closes 2027-01-11 16:59. Week 5 opens 2027-01-12 02:00 and closes 2027-01-16 10:00. Submit at least 3 hours before the weekly close.
@@ -21,7 +30,7 @@ This runbook lists the steps that still need the user's explicit approval and th
 
 ```bash
 node -v                   # 20 or newer (verified locally on Node v22.24.0)
-npm test                  # 204 tests, 0 failures
+npm test                  # 205 tests, 0 failures
 npm run check             # 8 examples + change scenario
 npm run build             # dist/ built in local mode
 node --check src/demo/app.js && node --check src/demo/backend.js
@@ -153,6 +162,6 @@ Checks after push:
 - The cash part of the prize pool, the Grand Prize item, and the payment method are not published in the Build Break FAQ or repository. Weekly boxes open at 02:00 KST on Tuesdays; check the Week 3 to 5 boxes before submitting.
 - Tax rules and W-8/W-9 handling are not published. Any prize may need income reporting in Korea.
 - Convex Free "no credit card" is confirmed by third-party tests, not by a direct Convex statement.
-- The live deployment, partner calls, and Sentry events in this runbook have not been exercised yet; only the local tests and mocked-fetch adapter tests exist so far.
+- The live deployment and its smoke test, the Firecrawl scrape, and one Sentry event (`BACKCHECK-1`) were exercised on 2026-12-29; AssemblyAI was not called because the microphone path is disabled. The daily source-watch cron had not run yet at that time (it first fires at 04:00 UTC).
 - A receipt confirms integrity and well-formed chain links, not issuer identity (no signing keys), not who published the page, not that a URL outside the curated library is an official source, and not a trusted timestamp (`sealedAt` is the sealing machine's clock). A standalone receipt JSON runs five checks; the snapshot hash and quote offsets need the snapshot text (or a verification package); the chain link in a single receipt is a form check, and the ordered array on `/verify` compares prevHash with the previous receipt.
-- The privacy gate controls are implemented in code and tested offline; the live deployment smoke test and the partner retention confirmation (AssemblyAI, Firecrawl, Convex, Sentry) are still open and tracked as the privacy gate (`docs/privacy.md`); the deployment is not launch-ready until that gate is met or the deployment is restricted to curated examples only.
+- The privacy gate's 13 rows were met on 2026-12-29; the live smoke results and provider account settings are recorded in `docs/privacy.md` and `docs/verification.md`.
