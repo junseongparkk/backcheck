@@ -9,7 +9,7 @@ This runbook lists the deployment and submission steps and the gates for each. P
 - **Static site:** https://glad-grasshopper-814.convex.site, deployed with `@convex-dev/static-hosting` and `CONVEX_DEPLOYMENT=prod:glad-grasshopper-814`.
 - **Live smoke test:** passed on 2026-12-29 (details in `docs/verification.md` and the gate table in `docs/privacy.md`); the two defects it found (Content-Security-Policy missing `wss://*.convex.cloud`, and the missing owner read `receipts.getForOwner`) were fixed and redeployed.
 - **Accounts created during execution:** Convex account via GitHub OAuth `@junseongparkk`; Firecrawl free account via the user's Google account, API key saved in the vault as `FIRECRAWL_API_KEY`; Sentry project `backcheck` under the existing `junseong-park` organization. No payment card was entered and no paid plan was started.
-- **Remaining:** Phase 6 submission on https://buildbreak.sh (Week 3 form closes Sunday 2027-01-03 23:59 PT, 2027-01-04 16:59 KST).
+- **Submitted:** Phase 6 completed on 2026-12-29 at 03:01 KST (2026-12-28 13:01 EST) through https://buildbreak.sh/submit (signed in with GitHub `@junseongparkk`). Week 3 form (closes 2027-01-03 23:59 PT, 2027-01-04 16:59 KST): app name `Backcheck: find the source line that supports or flags a conflict`, the summary from Phase 6, Live URL https://glad-grasshopper-814.convex.site, repo https://github.com/junseongparkk/backcheck, stack Convex + Firecrawl + Sentry; optional fields left empty. Status: in review; the entry is visible in the Week 3 gallery with the Convex, Firecrawl, and Sentry chips.
 
 ## Preparation status (2026-12-28)
 
