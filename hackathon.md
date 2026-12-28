@@ -13,7 +13,7 @@
 - **Auth:** none
 - **AI models:** none
 - **Started:** 2026-12-28T01:15:20Z
-- **Last updated:** 2026-12-28T18:00:00Z
+- **Last updated:** 2026-12-28T18:05:00Z
 
 ## Partner evidence
 
@@ -27,7 +27,7 @@
 ### 2026-12-29 - commit fbf7a35
 Created the public repository `junseongparkk/backcheck` and deployed the project to Convex: project `backcheck` (team `junseong-park`), development deployment `brave-cow-978`, production deployment `glad-grasshopper-814` (US East, free plan), static site at https://glad-grasshopper-814.convex.site from `@convex-dev/static-hosting`. Seeded the 8 curated examples. Added the microphone-disabled safe mode: `BACKCHECK_ENABLE_MIC` is unset, the browser has no recorder, and `runs.generateUploadUrl`, `runs.attachAudio`, and the pipeline Heard step throw `Microphone recording is disabled in this deployment.` so no audio is recorded, uploaded, or sent to AssemblyAI. Set `FIRECRAWL_API_KEY` and `SENTRY_DSN` in the production environment; added the CI workflow (run 52347655005, success). `npm test` 205 of 205 pass, `npm run check` all eight examples ok.
 
-### 2026-12-29 - live smoke
+### 2026-12-29 - commit 65bad57
 Live smoke test at https://glad-grasshopper-814.convex.site and the fixes it found. A curated example card produced `QUOTED` receipt `r_b5542111ac8c8ec7`; a custom claim against the Article 5 page ran through the Convex pipeline to a `CONFLICT CUE` receipt. `/api/receipt/<id>` without a token returned 404 `{"error":"Receipt not found"}` and `getWithSnapshot` returned null for an empty or wrong token; a consented share link read the receipt and its 5,546-character snapshot, opened in a fresh browser context, stopped working on rotation and revocation (old token 404, rotated token 200), and owner deletion removed the receipt, its run row, and an unreferenced snapshot (the snapshot stayed while another receipt referenced it). `retention:cleanup` ran with zero deletions on fresh data. A Firecrawl run on a non-curated GOV.UK URL stored a new markdown snapshot, and a failing URL produced Sentry issue `BACKCHECK-1` with a redacted 160-character message and no claim text. Defects fixed: the Content-Security-Policy now allows `wss://*.convex.cloud` for the Convex client sync socket, and `receipts.getForOwner` with `fetchReceiptForOwner` loads the owner's own receipt after a backend seal and on reload. The served `app.js` has no recorder and the Convex log shows `Microphone recording is disabled in this deployment.` (`index.html`, `convex/receipts.ts`, `src/demo/app.js`, `src/demo/backend.js`, `tests/backend.test.mjs`, `README.md`, `docs/privacy.md`, `docs/verification.md`).
 ### 2026-12-28 - working tree
 Built the deterministic claim matcher and the receipt core. Text normalization, clause-scoped cue extraction for quantifiers, obligation, negation, scope limits, exceptions and numbers, sentence offsets, canonical SHA-256 sealing with offline verification, and chain rules for reissued receipts (`src/lib/matcher.js`, `src/lib/cues.js`, `src/lib/text.js`, `src/lib/receipt.js`, `src/lib/sha256.js`, `tests/`).
